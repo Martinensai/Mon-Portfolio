@@ -68,7 +68,7 @@ def make_preprocessor() -> ColumnTransformer:
 def classification_metrics(
     y_true: pd.Series, probabilities: np.ndarray, threshold: float
 ) -> dict[str, float]:
-    predictions = probabilities >= threshold
+    predictions = np.asarray(probabilities, dtype=float) >= threshold
     return {
         "roc_auc": float(roc_auc_score(y_true, probabilities)),
         "average_precision": float(average_precision_score(y_true, probabilities)),
@@ -87,7 +87,7 @@ def fairness_report(
     threshold: float,
 ) -> pd.DataFrame:
     """Summarize error/alert rates by audit group; these fields never enter the model."""
-    predictions = probabilities >= threshold
+    predictions = np.asarray(probabilities, dtype=float) >= threshold
     report_rows: list[dict[str, Any]] = []
     groups = frame[AUDIT_ONLY_FEATURES].copy()
     groups["AGE_BAND"] = pd.cut(
