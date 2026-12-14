@@ -74,104 +74,8 @@ python -m src.train
 streamlit run app/dashboard.py`
   },
 
-  // DATA ENGINEERING (5 Projets)
+  // DATA ENGINEERING (2 Projets)
   "de-01": {
-    domain: "data-engineering",
-    badge: "Orchestration & Cloud ETL",
-    title: "Pipeline ETL Automatisé pour Textes Juridiques (Airflow, NLP & GCP)",
-    subtitle: "Ingestion résiliente, extraction NLP d'entités, Cloud Storage et BigQuery",
-    summary: "Pipeline de données de bout en bout orchestré par Apache Airflow assurant la collecte quotidienne, le parsing, l'enrichissement par NER et l'indexation de textes juridiques et réglementaires officiels dans un Data Lakehouse Google Cloud Platform (GCS Bronze / BigQuery Silver & Gold).",
-    highlights: [
-      "Architecture ELT moderne avec partitionnement temporel et clustering BigQuery",
-      "Garantie d'idempotence et capacité de backfilling sur les 5 dernières années",
-      "Qualité de données automatisée via des contrats Great Expectations",
-      "Déploiement conteneurisé Docker Compose et alertes Slack intégrées"
-    ],
-    techStack: ["Apache Airflow", "GCP BigQuery", "Google Cloud Storage", "Python", "Docker", "Great Expectations"],
-    repoPath: "github-repos/data-engineering/01-legal-texts-etl-pipeline/README.md",
-    codeSnippet: `# Tâche DAG Airflow : Ingestion incrémentale BigQuery
-with DAG(dag_id='legal_decrees_etl', schedule_interval='@daily', catchup=False) as dag:
-    ingest_task = PythonOperator(task_id='extract_decrees', python_callable=extract_daily_decrees)
-    clean_task = PythonOperator(task_id='nlp_normalize', python_callable=normalize_legal_text)
-    upload_gcs = LocalFilesystemToGCSOperator(task_id='upload_to_gcs', bucket_name='legal-bronze-lake')
-    load_bq = GCSToBigQueryOperator(task_id='load_to_bigquery', destination_project_dataset_table='corp.legal_decrees')
-    ingest_task >> clean_task >> upload_gcs >> load_bq`
-  },
-  "de-02": {
-    domain: "data-engineering",
-    badge: "Streaming Haute Fréquence",
-    title: "Architecture de Données Streaming Temps Réel (Kafka, PySpark & Redis)",
-    subtitle: "Ingestion WebSocket de flux boursiers, fenêtrage glissant VWAP et double stockage hybride",
-    summary: "Architecture distribuée de traitement d'événements à haute cadence ingérant des données de marché en direct. Les flux sont diffusés dans Apache Kafka, agrégés par fenêtres glissantes avec PySpark Structured Streaming, puis persistés en mémoire dans Redis (< 15ms) et historisés dans PostgreSQL TimescaleDB.",
-    highlights: [
-      "Débit soutenu supérieur à 12 000 messages / seconde sans goulot d'étranglement",
-      "Latence de bout en bout de 180 ms entre le tick WebSocket et la persistance Redis",
-      "Watermarking Spark à 30 secondes pour gestion transparente des données hors séquence",
-      "Sémantique de traitement effectively-once via checkpointing distribué"
-    ],
-    techStack: ["Apache Kafka", "Apache Spark (PySpark)", "Redis", "TimescaleDB / PostgreSQL", "Docker Compose"],
-    repoPath: "github-repos/data-engineering/02-realtime-streaming-kafka-spark/README.md",
-    codeSnippet: `# Job PySpark Structured Streaming avec Watermarking & VWAP
-stream_df = spark.readStream.format("kafka") \\
-    .option("kafka.bootstrap.servers", "localhost:9092") \\
-    .option("subscribe", "raw-market-ticks").load()
-aggregated = stream_df \\
-    .withWatermark("timestamp", "30 seconds") \\
-    .groupBy(window("timestamp", "1 minute", "10 seconds"), "symbol") \\
-    .agg((sum(col("price") * col("volume")) / sum(col("volume"))).alias("vwap"))`
-  },
-  "de-03": {
-    domain: "data-engineering",
-    badge: "MLOps & Microservices",
-    title: "Industrialisation MLOps d'un Modèle de Scoring (FastAPI, Docker & CI/CD)",
-    subtitle: "API REST asynchrone, conteneurisation multi-stage, pipeline CI/CD GitHub Actions et monitoring",
-    summary: "Passage du modèle de risque de crédit en produit logiciel prêt pour la production bancaire. Déploiement d'une API FastAPI haute disponibilité avec validation stricte Pydantic, pipeline CI/CD automatisant tests unitaires et builds d'images, et surveillance continue de dérive des prédictions avec Evidently AI et Prometheus.",
-    highlights: [
-      "Temps de réponse d'inférence moyen de 7.4 ms par requête",
-      "Pipeline CI/CD complet (Linting, Tests PyTest > 90% couverture, Security scan Trivy)",
-      "Image Docker multi-stage optimisée (< 180 Mo, utilisateur non-root sécurisé)",
-      "Sondes de monitoring et alertes automatiques en cas de PSI > 0.15"
-    ],
-    techStack: ["FastAPI", "Docker", "GitHub Actions CI/CD", "Pydantic v2", "Evidently AI", "Prometheus"],
-    repoPath: "github-repos/data-engineering/03-mlops-scoring-fastapi-docker-cicd/README.md",
-    codeSnippet: `# Endpoint FastAPI de scoring unitaire
-@app.post("/api/v1/score", response_model=ScoringResponse)
-async def score_applicant(applicant: ApplicantInput):
-    X = preprocessor.transform(applicant.to_dataframe())
-    score_val, pd_val = model.predict_score_and_pd(X)
-    grade = assign_risk_grade(score_val)
-    record_metrics(score_val, pd_val)
-    return ScoringResponse(score=score_val, pd_12m=pd_val, decision="APPROVED" if score_val >= 610 else "REJECTED")`
-  },
-  "de-04": {
-    domain: "data-engineering",
-    badge: "Analytics Engineering",
-    title: "Conception d'un Data Warehouse avec dbt et BigQuery (Modélisation Kimball)",
-    subtitle: "Architecture en étoile (Star Schema), couches Staging/Intermediate/Marts et tests d'intégrité",
-    summary: "Conception et implémentation d'un entrepôt de données moderne pour un établissement financier sur Google BigQuery. Mise en œuvre des meilleures pratiques Analytics Engineering avec dbt (data build tool) : partitionnement, dimension slowly changing (SCD Type 2), tests automatisés et catalogue de données interactif.",
-    highlights: [
-      "Schéma en étoile optimisé réduisant les coûts de scan BigQuery de 68%",
-      "Historisation des statuts clients via dbt snapshots (SCD Type 2)",
-      "Couverture de tests d'intégrité à 100% sur les clés primaires et relations étrangères",
-      "Documentation de lignage de données (DAG de lignage dbt) déployée en CI"
-    ],
-    techStack: ["dbt Core", "Google BigQuery", "SQL Avancé", "Kimball Modeling", "Git", "dbt-utils"],
-    repoPath: "github-repos/data-engineering/04-data-warehouse-dbt-bigquery/README.md",
-    codeSnippet: `# Modèle de mart dbt : fct_loan_transactions.sql
-{{ config(materialized='incremental', partition_by={"field": "transaction_date", "data_type": "date"}, cluster_by=["customer_id"]) }}
-SELECT
-    t.transaction_id,
-    c.customer_key,
-    p.product_key,
-    t.transaction_date,
-    t.loan_amount,
-    t.interest_rate,
-    t.days_past_due
-FROM {{ ref('stg_loans') }} t
-JOIN {{ ref('dim_customers') }} c ON t.customer_id = c.customer_id AND c.is_current = TRUE
-JOIN {{ ref('dim_credit_products') }} p ON t.product_code = p.product_code`
-  },
-  "de-05": {
     domain: "data-engineering",
     badge: "Orchestration & Lakehouse",
     title: "Pipeline e-commerce avec Airflow, dbt et Databricks",
@@ -190,6 +94,26 @@ task_upload_s3 >> task_ingest_bronze >> task_health_check
 task_health_check >> task_dbt_snapshot >> task_dbt_run >> task_dbt_test`
   },
 
+  "de-02": {
+    domain: "data-engineering",
+    badge: "MLOps & Microservices",
+    title: "Industrialisation MLOps d'un Modèle de Scoring (FastAPI, Docker & CI/CD)",
+    subtitle: "Entraînement calibré sur un jeu public, suivi MLflow, API de scoring, métriques Prometheus et CI/CD",
+    summary: "Projet de démonstration de bout en bout sur le jeu UCI de défaut de paiement : comparaison et calibration de modèles, séparation train/validation/test, API FastAPI, conteneur Docker, suivi MLflow et métriques Prometheus. Les attributs démographiques sont exclus du modèle et réservés à l’audit hors ligne.",
+    highlights: [
+      "Jeu UCI documenté, avec téléchargement reproductible et empreinte du modèle",
+      "Comparaison de régression logistique et forêt aléatoire, calibration et test tenu à l’écart",
+      "Attributs sensibles exclus des entrées d’inférence et rapport d’audit par groupes",
+      "API FastAPI, image Docker non-root, CI, MLflow et métriques Prometheus"
+    ],
+    techStack: ["Python", "scikit-learn", "MLflow", "FastAPI", "Docker", "Prometheus", "GitHub Actions"],
+    repoPath: "https://github.com/Martinensai/mlops-credit-scoring-api",
+    codeSnippet: `# API de scoring; les données démographiques sont rejetées
+@app.post("/api/v1/score", response_model=ScoreResponse)
+def score_applicant(application: CreditApplication, request: Request):
+    probability = float(model.predict_proba(pd.DataFrame([application.model_features()]))[0, 1])
+    return ScoreResponse(probability_default_next_month=probability, model_version=metadata["model_version"])`
+  },
   // DATA ANALYST (5 Projets)
   "da-01": {
     domain: "data-analyst",
@@ -341,7 +265,6 @@ const App = {
     // Init interactive simulators
     if (window.Simulators) {
       window.Simulators.initCreditRiskSimulator();
-      window.Simulators.initStreamingSimulator();
       window.Simulators.initAnalystSimulator();
     }
   },

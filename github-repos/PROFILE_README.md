@@ -25,7 +25,7 @@ Pour faciliter votre évaluation de mes compétences techniques, mes réalisatio
 | 🧠 **Data Scientist** | ⚙️ **Data Engineer** | 📊 **Data Analyst** |
 | :--- | :--- | :--- |
 | **Orientation** : Modélisation, Finance Quant, IA & LLM | **Orientation** : Cloud, Streaming, Architecture & MLOps | **Orientation** : Dataviz, SQL Avancé & Business Insights |
-| • Modélisation Risque de Crédit IRB (PD, LGD, EAD)<br/>• RAG multimodal avec OCR & LLMs<br/>• Package d'Audit & Validation de Modèles ML<br/>• Modélisation GLM du Risque Climatique | • Pipeline ETL automatisé & NLP juridique (Airflow, GCP)<br/>• Architecture Streaming temps réel (Kafka, PySpark)<br/>• Industrialisation MLOps (FastAPI, Docker, CI/CD)<br/>• Data Warehouse modélisé avec dbt & BigQuery | • Dashboard interactif de suivi du risque de crédit<br/>• Analyse de cohorte & segmentation RFM (SQL)<br/>• Analyse spatiale impact climatique & agriculture<br/>• Web Scraping & analyse du marché immobilier |
+| • Modélisation Risque de Crédit IRB (PD, LGD, EAD)<br/>• RAG multimodal avec OCR & LLMs<br/>• Package d'Audit & Validation de Modèles ML<br/>• Modélisation GLM du Risque Climatique | • Lakehouse e-commerce (Airflow, dbt, Databricks)<br/>• Industrialisation MLOps (UCI, MLflow, FastAPI, Docker, Prometheus) | • Dashboard interactif de suivi du risque de crédit<br/>• Analyse de cohorte & segmentation RFM (SQL)<br/>• Analyse spatiale impact climatique & agriculture<br/>• Web Scraping & analyse du marché immobilier |
 | [👉 Explorer le Portfolio DS](#-1-portfolio-data-science) | [👉 Explorer le Portfolio DE](#-2-portfolio-data-engineering) | [👉 Explorer le Portfolio DA](#-3-portfolio-data-analytics) |
 
 ---
@@ -41,15 +41,10 @@ Pour faciliter votre évaluation de mes compétences techniques, mes réalisatio
 ---
 
 ## ⚙️ 2. Portfolio Data Engineering
-> **Stack** : `Apache Airflow`, `Apache Kafka`, `PySpark`, `dbt`, `Google Cloud Platform (GCP)`, `BigQuery`, `Docker`, `Kubernetes`, `FastAPI`, `GitHub Actions`
+> **Stack** : `Apache Airflow`, `dbt`, `Databricks`, `FastAPI`, `scikit-learn`, `MLflow`, `Docker`, `Prometheus`, `GitHub Actions`
 
-1. **[legal-texts-etl-pipeline](./data-engineering/01-legal-texts-etl-pipeline/)** : Pipeline ETL automatisé orchestré avec Airflow pour l'ingestion quotidienne de décrets officiels, extraction de texte, nettoyage NLP et stockage dans GCP Cloud Storage et BigQuery.
-2. **[realtime-streaming-kafka-spark](./data-engineering/02-realtime-streaming-kafka-spark/)** : Architecture de données en streaming temps réel ingérant des flux de marchés financiers via WebSockets, bufferisé par Apache Kafka, traité avec PySpark Streaming et stocké dans Redis et PostgreSQL.
-3. **[mlops-scoring-fastapi-docker-cicd](./data-engineering/03-mlops-scoring-fastapi-docker-cicd/)** : Industrialisation et déploiement de modèles de Machine Learning sous forme de microservice API REST (FastAPI) conteneurisé avec Docker, pipeline CI/CD automatisé (linting, tests unitaires, build, smoke tests) et monitoring de drift.
-4. **[data-warehouse-dbt-bigquery](./data-engineering/04-data-warehouse-dbt-bigquery/)** : Modélisation d'un Data Warehouse d'entreprise en schéma en étoile (tables de faits et dimensions) avec dbt (data build tool) sur BigQuery, documentation de lignage de données et tests d'intégrité automatisés.
-5. **[airflow-dbt-databricks-ecommerce](https://github.com/Martinensai/airflow-dbt-databricks-ecommerce)** : Pipeline e-commerce orchestré avec Airflow, AWS S3, Delta Lake, modèles incrémentaux dbt et snapshots clients SCD Type 2.
-
----
+1. **[airflow-dbt-databricks-ecommerce](https://github.com/Martinensai/airflow-dbt-databricks-ecommerce)** : Pipeline e-commerce orchestré par Airflow, AWS S3, ingestion Delta Lake, modèles incrémentaux dbt et snapshots SCD Type 2.
+2. **[mlops-credit-scoring-api](https://github.com/Martinensai/mlops-credit-scoring-api)** : Entraînement et calibration sur les données UCI, API FastAPI, suivi MLflow, monitoring Prometheus et CI/CD.
 
 ## 📊 3. Portfolio Data Analytics
 > **Stack** : `SQL Avancé (PostgreSQL / BigQuery)`, `Pandas`, `Plotly`, `Streamlit`, `PowerBI`, `Folium`, `Seaborn`
@@ -72,10 +67,9 @@ mindmap
       Deep Learning & LLM (PyTorch, LangChain, RAG)
       Validation de Modèles (PSI/CSI, Backtesting)
     Data Engineering
-      Orchestration (Airflow, Prefect)
-      Streaming (Kafka, PySpark)
-      Cloud & Data Warehouse (GCP, BigQuery, dbt)
-      DevOps & MLOps (Docker, Kubernetes, CI/CD, FastAPI)
+      Orchestration & Lakehouse (Airflow, AWS S3, dbt, Databricks)
+      MLOps (scikit-learn, MLflow, FastAPI)
+      Conteneurisation & Monitoring (Docker, Prometheus, GitHub Actions)
     Data Analytics
       SQL Avancé (CTE, Window Functions)
       Dataviz & BI (Streamlit, Plotly, Dash, PowerBI)

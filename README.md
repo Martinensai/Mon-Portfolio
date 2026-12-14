@@ -1,14 +1,14 @@
 # Portfolio Hub & Projets GitHub - Martin AHOUETOGNON
 **Ingénieur Data Science & IA (Diplômé ENSAI) | Double Compétence Data Engineering & Data Analytics**
 
-Ce dépôt regroupe la vitrine web interactive et la documentation technique des 14 projets répartis sur les 3 spécialités. Le pipeline Airflow + dbt + Databricks dispose de son [dépôt GitHub dédié](https://github.com/Martinensai/airflow-dbt-databricks-ecommerce).
+Ce dépôt regroupe la vitrine web interactive et la documentation technique des 11 projets répartis sur les 3 spécialités. Le pipeline Airflow + dbt + Databricks dispose de son [dépôt GitHub dédié](https://github.com/Martinensai/airflow-dbt-databricks-ecommerce).
 
 ## 📁 Architecture du Répertoire
 
-- `index.html` : Portail web interactif (Hub central et 3 portfolios spécialisés avec simulateurs interactifs).
+- `index.html` : Portail web interactif et 3 portfolios spécialisés.
 - `styles/` : Feuilles de styles modulaires et design system moderne (dark mode, glassmorphism, animations fluides).
 - `scripts/` : Logique applicative, gestion de la navigation SPA, et simulateurs interactifs de démonstration.
-- `github-repos/` : Modèles complets de README.md professionnels pour chacun des 13 dépôts GitHub, plus le README de profil GitHub personnel.
+- `github-repos/` : Documentation de portfolio et README de profil GitHub personnel.
 
 ---
 
@@ -20,12 +20,9 @@ Ce dépôt regroupe la vitrine web interactive et la documentation technique des
 
 ---
 
-### ⚙️ 2. Portfolio Data Engineer (Orientation Cloud, Architecture & MLOps)
-1. **[01-legal-texts-etl-pipeline](github-repos/data-engineering/01-legal-texts-etl-pipeline/README.md)** : Pipeline ETL automatisé pour textes juridiques (Scraping, NLP, Airflow, GCP).
-2. **[02-realtime-streaming-kafka-spark](github-repos/data-engineering/02-realtime-streaming-kafka-spark/README.md)** : Architecture de données streaming temps réel (Websocket crypto/bourse, Kafka/PubSub, PySpark, NoSQL).
-3. **[03-mlops-scoring-fastapi-docker-cicd](github-repos/data-engineering/03-mlops-scoring-fastapi-docker-cicd/README.md)** : Industrialisation MLOps d'un modèle de scoring (FastAPI, Docker, CI/CD GitHub Actions).
-4. **[04-data-warehouse-dbt-bigquery](github-repos/data-engineering/04-data-warehouse-dbt-bigquery/README.md)** : Conception d'un Data Warehouse avec dbt et Google BigQuery (Schéma en étoile, tests CI).
-5. **[airflow-dbt-databricks-ecommerce](https://github.com/Martinensai/airflow-dbt-databricks-ecommerce)** : Pipeline e-commerce orchestré par Airflow, avec AWS S3, ingestion Delta Lake, modèles incrémentaux dbt et snapshots SCD Type 2.
+### ⚙️ 2. Portfolio Data Engineer
+1. **[airflow-dbt-databricks-ecommerce](https://github.com/Martinensai/airflow-dbt-databricks-ecommerce)** : Lakehouse e-commerce orchestré avec Airflow, AWS S3, Databricks et dbt.
+2. **[mlops-credit-scoring-api](https://github.com/Martinensai/mlops-credit-scoring-api)** : Modèle de scoring reproductible, API FastAPI, Docker, MLflow, Prometheus et CI/CD.
 
 ---
 

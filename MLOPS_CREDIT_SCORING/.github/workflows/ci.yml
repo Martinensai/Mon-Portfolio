@@ -1,0 +1,52 @@
+name: MLOps CI/CD
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  test-train-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: python -m pip install --upgrade pip
+      - run: pip install -r requirements-dev.txt
+      - run: pip install -e . --no-deps
+      - run: ruff check src tests
+      - run: pytest --cov=credit_scoring --cov-report=term-missing
+      - run: bandit -q -r src
+      - name: Download UCI data and train the model
+        run: |
+          python -m credit_scoring.download_data
+          python -m credit_scoring.train
+      - name: API smoke test
+        run: |
+          uvicorn credit_scoring.api:app --host 127.0.0.1 --port 8000 > /tmp/scoring-api.log 2>&1 &
+          api_pid=$!
+          trap 'kill "$api_pid"' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail http://127.0.0.1:8000/health/ready; then break; fi
+            sleep 2
+          done
+          curl --fail http://127.0.0.1:8000/openapi.json >/dev/null
+      - name: Build Docker image
+        run: docker build --tag credit-scoring-api:${{ github.sha }} .
+      - name: Publish image to GHCR on version tags
+        if: startsWith(github.ref, 'refs/tags/v') && github.event_name == 'push'
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          docker tag credit-scoring-api:${{ github.sha }} "ghcr.io/${owner}/credit-scoring-api:${GITHUB_REF_NAME}"
+          docker push "ghcr.io/${owner}/credit-scoring-api:${GITHUB_REF_NAME}"
