@@ -28,21 +28,27 @@ rwa = k * 12.5 * ead`
   "ds-02": {
     domain: "data-science",
     badge: "GenAI & NLP Juridique",
-    title: "Architecture RAG & LLM pour Textes Juridiques et Financiers",
-    subtitle: "Extraction OCR Tesseract, Indexation sémantique ChromaDB & Génération GPT-4o avec citations",
-    summary: "Système de Retrieval-Augmented Generation (RAG) pour l'interrogation contextuelle de décrets, arrêtés et rapports financiers non structurés. Intègre une chaîne de prétraitement OCR pour documents scannés, un chunking sémantique respectant la hiérarchie des articles et un reranker cross-encoder.",
+    title: "DocuExtract AI — Moteur RAG Juridique & Financier avec OCR",
+    subtitle: "Auto-téléchargement, Extraction PyMuPDF/OCR, Retrieval Hybride (ChromaDB + BM25 + RRF) & Gemini 3.5",
+    summary: "Application RAG (Retrieval-Augmented Generation) complète pour interroger des décrets, lois, arrêtés et documents réglementaires. Lorsqu'un utilisateur pose une question sur un document absent en local, le moteur le télécharge automatiquement depuis sgg.gouv.bj, extrait le texte (PyMuPDF natif ou OpenCV + Tesseract OCR si scanné), découpe par articles avec suivi des pages, indexe dans ChromaDB + BM25 et génère une réponse sourcée via Gemini 3.5 Flash-Lite.",
     highlights: [
-      "Score Faithfulness Ragas de 0.96 / 1.00 (aucun fait non sourcé généré)",
-      "Recherche hybride combinant BM25 et Dense Embeddings (OpenAI / BGE)",
-      "Prétraitement d'images et binarisation OpenCV pour un OCR Tesseract à 98.4% de fidélité",
-      "Interface d'interrogation conversationnelle avec surlignage des références"
+      "Utilisation UI : lancer `streamlit run src/chatbot/app.py`, choisir un type/numéro (ex: decret 2025-652) et poser sa question directement",
+      "Utilisation API : lancer `uvicorn src.api.main:app --port 8000` puis appeler `POST /ask` avec la question et la référence du document",
+      "Retrieval Hybride : fusion Reciprocal Rank Fusion (RRF) entre similarité cosinus (ChromaDB) et recherche lexicale (BM25Okapi)",
+      "Traçabilité complète : chaque réponse affiche les passages sources extraits, l'article, la page et les scores RRF / Dense / BM25"
     ],
-    techStack: ["Python", "LangChain", "OpenAI API", "ChromaDB", "Tesseract OCR", "OpenCV", "Ragas"],
-    repoPath: "github-repos/data-science/02-legal-financial-rag-llm/README.md",
-    codeSnippet: `# Recherche hybride et réordonnancement (RRF)
-dense_results = vector_db.similarity_search_with_score(query, k=15)
-bm25_results = bm25_retriever.get_relevant_documents(query)
-reranked_docs = cohere_reranker.rerank(query=query, docs=combined_docs, top_k=3)`
+    techStack: ["Python", "Google Gemini", "ChromaDB", "BM25", "PyMuPDF", "Tesseract OCR", "FastAPI", "Streamlit"],
+    repoPath: "https://github.com/Martinensai/doc-extract-ai",
+    codeSnippet: `# Installation et lancement rapide de DocuExtract AI
+git clone https://github.com/Martinensai/doc-extract-ai.git
+cd doc-extract-ai
+python -m venv .venv && .venv\\Scripts\\activate
+pip install -r requirements.txt
+cp .env.template .env   # Ajouter GEMINI_API_KEY
+
+# Lancer l'interface Streamlit (ou l'API FastAPI)
+streamlit run src/chatbot/app.py
+uvicorn src.api.main:app --host 0.0.0.0 --port 8000`
   },
   "ds-03": {
     domain: "data-science",
@@ -518,7 +524,11 @@ const App = {
     const repoBtn = document.getElementById('modal-repo-link');
     if (repoBtn) {
       repoBtn.href = project.repoPath;
-      repoBtn.textContent = `Consulter le README du Repo (${project.repoPath.split('/')[1]})`;
+      if (project.repoPath.startsWith('http')) {
+        repoBtn.textContent = `Voir le projet sur GitHub (${project.repoPath.split('/').pop()})`;
+      } else {
+        repoBtn.textContent = `Consulter le README du Repo (${project.repoPath.split('/')[1]})`;
+      }
     }
 
     modal.classList.add('open');
