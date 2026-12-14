@@ -219,6 +219,17 @@ def train_model(
         mlflow.log_metrics({f"test_{key}": value for key, value in test_metrics.items()})
         mlflow.log_artifact(str(artifact_dir / "model_metadata.json"))
         mlflow.log_artifact(str(artifact_dir / "fairness_report.csv"))
-        mlflow.sklearn.log_model(champion, artifact_path="credit_default_model")
+        # Trust only the model classes produced by this training code, never every type
+        # discovered in a model artifact. The tree type is needed only for the forest candidate.
+        mlflow.sklearn.log_model(
+            champion,
+            artifact_path="credit_default_model",
+            skops_trusted_types=[
+                "numpy.dtype",
+                "sklearn.calibration._CalibratedClassifier",
+                "sklearn.calibration._SigmoidCalibration",
+                "sklearn.tree._tree.Tree",
+            ],
+        )
 
     return metadata
