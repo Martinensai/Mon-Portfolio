@@ -5,7 +5,7 @@
  */
 
 const ProjectDatabase = {
-  // DATA SCIENCE (4 Projets)
+  // DATA SCIENCE (3 Projets)
   "ds-01": {
     domain: "data-science",
     badge: "Quant & Modélisation IRB",
@@ -54,47 +54,24 @@ uvicorn src.api.main:app --host 0.0.0.0 --port 8000`
   },
   "ds-03": {
     domain: "data-science",
-    badge: "Model Risk Governance",
-    title: "Package Python d'Audit & Validation de Modèles de Machine Learning",
-    subtitle: "Contrôle de stabilité PSI/CSI, backtesting, tests de robustesse et conformité SR 11-7",
-    summary: "Inspiré de mes travaux chez Crédit Logement, ce framework standardise et automatise l'audit indépendant des modèles ML en milieu bancaire. Il quantifie la puissance prédictive, la dérive de distribution (Population Stability Index), la robustesse face aux perturbations et l'explicabilité SHAP.",
+    badge: "Deep Learning & Fraude",
+    title: "Détection de Fraude Bancaire par Deep Learning (PyTorch)",
+    subtitle: "Autoencoder Non Supervisé + Residual Tabular MLP (Focal Loss) sur 284 807 transactions réelles",
+    summary: "Contexte : face au déséquilibre extrême des fraudes par carte bancaire (0.172 % sur 284 807 transactions européennes réelles — ULB Credit Card Fraud) et aux fraudes inédites, ce projet combine deux architectures PyTorch : un Autoencoder profond entraîné exclusivement sur les flux légitimes (détection par erreur de reconstruction MSE) et un Residual Tabular MLP optimisé par Focal Loss (α=0.75, γ=2.0).",
     highlights: [
-      "Détection instantanée de drift de population via PSI et CSI matriciel",
-      "Évaluation automatique de la calibration (Brier score & Hosmer-Lemeshow)",
-      "Génération automatisée de rapports d'audit PDF/HTML conformes à la guidance SR 11-7",
-      "Module de stress tests par injection de bruit aléatoire et adversarial perturbations"
+      "Dataset réel : 284 807 transactions (193 668 train / 34 177 val / 56 962 test dont 98 fraudes), encodage cyclique & RobustScaler",
+      "Autoencoder PyTorch non supervisé : ROC-AUC 0.9613, Recall @ Top 0.5% alertes = 81.63 % sans étiquettes de fraude",
+      "ResNet Tabular MLP (Focal Loss) & Ensemble Hybride : PR-AUC 0.8702, ROC-AUC 0.9760, F1-Score 0.8556, Recall@0.5% = 89.8 %",
+      "Dashboard Streamlit : visualisation MSE / scores et simulateur de seuil avec calcul des économies nettes (5 658 € sur test set)"
     ],
-    techStack: ["Python", "Model Risk SR 11-7", "SHAP", "Scikit-Learn", "Jinja2", "WeasyPrint", "PyTest"],
-    repoPath: "github-repos/data-science/03-ml-model-validation-framework/README.md",
-    codeSnippet: `# Calcul matriciel du Population Stability Index (PSI)
-def calculate_psi(baseline, actual, bins=10):
-    b_counts, bin_edges = np.histogram(baseline, bins=bins)
-    a_counts, _ = np.histogram(actual, bins=bin_edges)
-    b_perc = np.maximum(b_counts / len(baseline), 1e-4)
-    a_perc = np.maximum(a_counts / len(actual), 1e-4)
-    return np.sum((b_perc - a_perc) * np.log(b_perc / a_perc))`
-  },
-  "ds-04": {
-    domain: "data-science",
-    badge: "Risque Climatique & ESG",
-    title: "Modélisation Prédictive du Risque Climatique & Pertes par GLM",
-    subtitle: "GLM Tweedie / Poisson-Gamma, quantification de sinistres d'inondation et choc de défaut",
-    summary: "Développé dans le cadre de mes missions chez Nexialog Consulting, ce projet modélise le risque physique climatique sur un portefeuille d'actifs corporate. Il croise données hydrologiques et bilans d'entreprises pour estimer les pertes financières via des lois de Tweedie et projeter l'impact sur la probabilité de défaut.",
-    highlights: [
-      "Amélioration de 44% du Gini des pertes par rapport à une régression linéaire classique",
-      "Modélisation continue de la prime pure via la loi de Tweedie (p = 1.52)",
-      "Stress testing aligné sur les scénarios macro-climatiques NGFS (Net Zero 2050)",
-      "Croisement spatial de 10 000+ actifs avec les zones inondables décennales/centennales"
-    ],
-    techStack: ["Python", "Statsmodels (GLM)", "GeoPandas", "Scikit-Learn", "Copernicus Data", "NGFS"],
-    repoPath: "github-repos/data-science/04-climate-risk-financial-loss-glm/README.md",
-    codeSnippet: `# Estimation GLM Tweedie Compound Poisson-Gamma
-import statsmodels.api as sm
-glm_tweedie = sm.GLM(
-    endog=y_losses,
-    exog=X_features,
-    family=sm.families.Tweedie(var_power=1.52, link=sm.families.links.Log())
-).fit()`
+    techStack: ["Python", "PyTorch", "Autoencoder", "ResNet MLP", "Focal Loss", "Scikit-Learn", "Streamlit", "PyTest"],
+    repoPath: "https://github.com/Martinensai/fraud-detection-deep-learning",
+    codeSnippet: `# Installation, entraînement PyTorch (284k transactions) et lancement du dashboard
+git clone https://github.com/Martinensai/fraud-detection-deep-learning.git
+cd fraud-detection-deep-learning
+pip install -r requirements.txt
+python -m src.train
+streamlit run app/dashboard.py`
   },
 
   // DATA ENGINEERING (4 Projets)
