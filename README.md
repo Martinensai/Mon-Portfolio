@@ -1,7 +1,7 @@
 # Portfolio Hub & Projets GitHub - Martin AHOUETOGNON
 **Ingénieur Data Science & IA (Diplômé ENSAI) | Double Compétence Data Engineering & Data Analytics**
 
-Ce dépôt regroupe la vitrine web interactive et la documentation technique des 14 projets répartis sur les 3 spécialités, dont le pipeline [Airflow + dbt + Databricks](AIRFLOW_DBT/README.md).
+Ce dépôt regroupe la vitrine web interactive et la documentation technique des 14 projets répartis sur les 3 spécialités. Le pipeline Airflow + dbt + Databricks dispose de son [dépôt GitHub dédié](https://github.com/Martinensai/airflow-dbt-databricks-ecommerce).
 
 ## 📁 Architecture du Répertoire
 
@@ -25,7 +25,7 @@ Ce dépôt regroupe la vitrine web interactive et la documentation technique des
 2. **[02-realtime-streaming-kafka-spark](github-repos/data-engineering/02-realtime-streaming-kafka-spark/README.md)** : Architecture de données streaming temps réel (Websocket crypto/bourse, Kafka/PubSub, PySpark, NoSQL).
 3. **[03-mlops-scoring-fastapi-docker-cicd](github-repos/data-engineering/03-mlops-scoring-fastapi-docker-cicd/README.md)** : Industrialisation MLOps d'un modèle de scoring (FastAPI, Docker, CI/CD GitHub Actions).
 4. **[04-data-warehouse-dbt-bigquery](github-repos/data-engineering/04-data-warehouse-dbt-bigquery/README.md)** : Conception d'un Data Warehouse avec dbt et Google BigQuery (Schéma en étoile, tests CI).
-5. **[airflow-dbt-databricks-ecommerce](AIRFLOW_DBT/README.md)** : Pipeline e-commerce orchestré par Airflow, avec AWS S3, ingestion Delta Lake, modèles incrémentaux dbt et snapshots SCD Type 2.
+5. **[airflow-dbt-databricks-ecommerce](https://github.com/Martinensai/airflow-dbt-databricks-ecommerce)** : Pipeline e-commerce orchestré par Airflow, avec AWS S3, ingestion Delta Lake, modèles incrémentaux dbt et snapshots SCD Type 2.
 
 ---
 

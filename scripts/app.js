@@ -184,7 +184,7 @@ JOIN {{ ref('dim_credit_products') }} p ON t.product_code = p.product_code`
       "Historisation SCD Type 2 des clients et table Gold des ventes journalières"
     ],
     techStack: ["Apache Airflow", "AWS S3", "Databricks SDK", "dbt-databricks", "Delta Lake", "Docker Compose"],
-    repoPath: "https://github.com/Martinensai/Mon-Portfolio/tree/main/AIRFLOW_DBT",
+    repoPath: "https://github.com/Martinensai/airflow-dbt-databricks-ecommerce",
     codeSnippet: `# Chaîne orchestrée dans ecommerce_pipeline_dag.py
 task_upload_s3 >> task_ingest_bronze >> task_health_check
 task_health_check >> task_dbt_snapshot >> task_dbt_run >> task_dbt_test`
