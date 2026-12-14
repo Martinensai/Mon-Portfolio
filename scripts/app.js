@@ -9,14 +9,14 @@ const ProjectDatabase = {
   "ds-01": {
     domain: "data-science",
     badge: "Quant & Modélisation IRB",
-    title: "Modélisation Complète du Risque de Crédit IRB (PD, LGD, EAD & RWA)",
-    subtitle: "Scorecard WoE/IV, GBDT calibré, LGD Hurdle 2 étapes, EAD/CCF & Capital Réglementaire Bâle III",
-    summary: "Chaîne quantitative complète d'évaluation du risque de crédit bancaire sous l'approche notations internes (IRB Avancée — Bâle III), entraînée sur 30 000 dossiers réels (UCI / OpenML Credit Default). Quantifie la PD (WoE Logistic & GBDT calibré isotonique), la LGD (modèle Hurdle en 2 étapes), l'EAD (Credit Conversion Factor) et les RWA via la formule analytique de Vasicek avec simulateur de Stress Test sous Streamlit.",
+    title: "Modélisation Risque de Crédit IRB — Portefeuille Retail (Bâle III)",
+    subtitle: "Périmètre Retail (30 000 clients UCI) · PD (WoE & GBDT calibré), LGD Hurdle, EAD/CCF & RWA Vasicek",
+    summary: "Contexte : sous l'approche IRB Avancée de Bâle III, une banque estime ses propres paramètres de risque (PD, LGD, EAD) pour calculer son capital réglementaire (RWA). Périmètre : portefeuille Retail de particuliers (30 000 emprunteurs réels issus du dataset UCI / OpenML Credit Default, taux de défaut 22.12 %, split 22 500 train / 7 500 test). La PD est modélisée sur le défaut réel observé (Scorecard WoE + Régression Logistique et GBDT calibré isotonique) ; la LGD (modèle Hurdle en 2 étapes) et l'EAD (CCF) sont calibrées sur le comportement réel d'utilisation et de remboursement.",
     highlights: [
-      "PD GBDT calibré : ROC-AUC de 0.7833, Gini de 0.5667, KS de 0.4274 et Brier score de 0.1341 sur 7 500 dossiers test",
-      "Modèle Hurdle en 2 étapes pour la LGD (Stage-1 AUC 0.7264 pour P(LGD>0) puis régression de sévérité, RMSE 0.1864)",
-      "Calcul analytique Bâle III (Vasicek) : RWA total, Expected Loss et Stress Test (+21.55% de RWA sous choc 1.5x PD & +10% LGD)",
-      "Utilisation : `python -m src.pipeline` pour entraîner puis `streamlit run app/dashboard.py` pour explorer et simuler"
+      "Périmètre & Données : 30 000 clients Retail (UCI Credit Default), formule Vasicek Retail (corrélation R ∈ [3%, 16%], confiance 99.9%)",
+      "Modèles PD : Scorecard WoE/IV + Logistique (AUC 0.7693) et GBDT calibré isotonique (AUC 0.7833, Gini 0.5667, Brier 0.1341)",
+      "Modèles LGD & EAD : Hurdle 2 étapes (Stage-1 AUC 0.7264, RMSE 0.1864) et régression CCF (MAE 0.0496)",
+      "Moteur RWA & Stress Test : RWA portefeuille test 486.7M (+21.55% sous choc 1.5x PD & +10% LGD) sous dashboard Streamlit"
     ],
     techStack: ["Python", "Scikit-Learn", "LightGBM", "WoE / IV", "Basel III Vasicek", "Streamlit", "Plotly", "PyTest"],
     repoPath: "https://github.com/Martinensai/credit-risk-irb-basel3",
