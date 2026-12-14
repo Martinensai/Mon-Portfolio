@@ -8,7 +8,10 @@ __pycache__/
 .ruff_cache/
 .coverage
 htmlcov/
-mlruns/
+mlflow.db
+mlflow.db-shm
+mlflow.db-wal
+mlartifacts/
 data/raw/*
 !data/raw/.gitkeep
 artifacts/*.joblib

@@ -162,7 +162,7 @@ def train_model(
         random_state=43,
         stratify=y_train_val,
     )
-    tracking_uri = mlflow_uri or os.getenv("MLFLOW_TRACKING_URI", "file:./mlruns")
+    tracking_uri = mlflow_uri or os.getenv("MLFLOW_TRACKING_URI", "sqlite:///mlflow.db")
     mlflow.set_tracking_uri(tracking_uri)
     mlflow.set_experiment("uci-credit-default-mlops")
 

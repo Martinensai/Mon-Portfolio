@@ -59,11 +59,12 @@ python -m credit_scoring.train
 ```
 
 Le classeur source est téléchargé dans `data/raw/` et exclu de Git. Le pipeline écrit le modèle,
-`model_metadata.json` et `fairness_report.csv` dans `artifacts/`, et suit les runs dans `mlruns/`.
-Ces sorties locales sont ignorées par Git. Pour consulter MLflow :
+`model_metadata.json` et `fairness_report.csv` dans `artifacts/`, et suit les runs dans `mlflow.db`
+avec les fichiers d'artifact sous `mlartifacts/`. Ces sorties locales sont ignorées par Git. Pour
+consulter MLflow :
 
 ```powershell
-mlflow ui --backend-store-uri .\mlruns --host 127.0.0.1 --port 5000
+mlflow ui --backend-store-uri sqlite:///mlflow.db --host 127.0.0.1 --port 5000
 ```
 
 ## Démarrer l'API et Prometheus
