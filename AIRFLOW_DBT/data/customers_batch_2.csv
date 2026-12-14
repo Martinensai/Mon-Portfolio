@@ -1,0 +1,4 @@
+customer_id,name,email,tier,city,updated_at
+CUST_001,Alice Dupont,alice@example.com,Gold,Bruxelles,2024-02-15 14:30:00
+CUST_004,David Moreau,david@example.com,Silver,Toulouse,2024-02-16 09:15:00
+CUST_011,Karim Benzema,karim@example.com,Platinum,Lyon,2024-02-17 11:00:00

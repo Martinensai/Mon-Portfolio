@@ -47,6 +47,7 @@ Pour faciliter votre évaluation de mes compétences techniques, mes réalisatio
 2. **[realtime-streaming-kafka-spark](./data-engineering/02-realtime-streaming-kafka-spark/)** : Architecture de données en streaming temps réel ingérant des flux de marchés financiers via WebSockets, bufferisé par Apache Kafka, traité avec PySpark Streaming et stocké dans Redis et PostgreSQL.
 3. **[mlops-scoring-fastapi-docker-cicd](./data-engineering/03-mlops-scoring-fastapi-docker-cicd/)** : Industrialisation et déploiement de modèles de Machine Learning sous forme de microservice API REST (FastAPI) conteneurisé avec Docker, pipeline CI/CD automatisé (linting, tests unitaires, build, smoke tests) et monitoring de drift.
 4. **[data-warehouse-dbt-bigquery](./data-engineering/04-data-warehouse-dbt-bigquery/)** : Modélisation d'un Data Warehouse d'entreprise en schéma en étoile (tables de faits et dimensions) avec dbt (data build tool) sur BigQuery, documentation de lignage de données et tests d'intégrité automatisés.
+5. **[airflow-dbt-databricks-ecommerce](https://github.com/Martinensai/Mon-Portfolio/tree/main/AIRFLOW_DBT)** : Pipeline e-commerce orchestré avec Airflow, AWS S3, Delta Lake, modèles incrémentaux dbt et snapshots clients SCD Type 2.
 
 ---
 

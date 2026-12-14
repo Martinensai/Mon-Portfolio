@@ -74,7 +74,7 @@ python -m src.train
 streamlit run app/dashboard.py`
   },
 
-  // DATA ENGINEERING (4 Projets)
+  // DATA ENGINEERING (5 Projets)
   "de-01": {
     domain: "data-engineering",
     badge: "Orchestration & Cloud ETL",
@@ -171,8 +171,26 @@ FROM {{ ref('stg_loans') }} t
 JOIN {{ ref('dim_customers') }} c ON t.customer_id = c.customer_id AND c.is_current = TRUE
 JOIN {{ ref('dim_credit_products') }} p ON t.product_code = p.product_code`
   },
+  "de-05": {
+    domain: "data-engineering",
+    badge: "Orchestration & Lakehouse",
+    title: "Pipeline e-commerce avec Airflow, dbt et Databricks",
+    subtitle: "AWS S3, Delta Lake et transformations incrémentales jusqu'à la couche Gold",
+    summary: "Pipeline de données orchestré quotidiennement par Apache Airflow. Les lots CSV synthétiques sont déposés dans S3 puis chargés de façon idempotente dans des tables Delta Bronze. dbt construit le dernier état des commandes, historise les évolutions clients en SCD Type 2 et produit un agrégat quotidien des ventes terminées.",
+    highlights: [
+      "Orchestration des étapes d'envoi S3, ingestion Databricks, snapshots et contrôles dbt",
+      "Chargement Bronze idempotent avec MERGE sur les clés d'événements",
+      "Modèle des commandes incrémental avec MERGE et dédoublonnage par date de mise à jour",
+      "Historisation SCD Type 2 des clients et table Gold des ventes journalières"
+    ],
+    techStack: ["Apache Airflow", "AWS S3", "Databricks SDK", "dbt-databricks", "Delta Lake", "Docker Compose"],
+    repoPath: "https://github.com/Martinensai/Mon-Portfolio/tree/main/AIRFLOW_DBT",
+    codeSnippet: `# Chaîne orchestrée dans ecommerce_pipeline_dag.py
+task_upload_s3 >> task_ingest_bronze >> task_health_check
+task_health_check >> task_dbt_snapshot >> task_dbt_run >> task_dbt_test`
+  },
 
-  // DATA ANALYST (4 Projets)
+  // DATA ANALYST (5 Projets)
   "da-01": {
     domain: "data-analyst",
     badge: "BI Financière & Dataviz",

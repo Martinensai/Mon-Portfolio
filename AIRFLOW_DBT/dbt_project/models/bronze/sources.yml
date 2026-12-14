@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: ecommerce
+    catalog: "{{ env_var('DATABRICKS_CATALOG', 'ecommerce_catalog') }}"
+    schema: "{{ env_var('DATABRICKS_SCHEMA', 'ecommerce_project') }}"
+    tables:
+      - name: bronze_orders
+      - name: raw_customers
+      - name: raw_payments
