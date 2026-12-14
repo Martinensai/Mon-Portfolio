@@ -10,13 +10,13 @@ const ProjectDatabase = {
     domain: "data-science",
     badge: "Quant & Modélisation IRB",
     title: "Modélisation Risque de Crédit IRB — Portefeuille Retail (Bâle III)",
-    subtitle: "Périmètre Retail (30 000 clients UCI) · PD (WoE & GBDT calibré), LGD Hurdle, EAD/CCF & RWA Vasicek",
-    summary: "Contexte : sous l'approche IRB Avancée de Bâle III, une banque estime ses propres paramètres de risque (PD, LGD, EAD) pour calculer son capital réglementaire (RWA). Périmètre : portefeuille Retail de particuliers (30 000 emprunteurs réels issus du dataset UCI / OpenML Credit Default, taux de défaut 22.12 %, split 22 500 train / 7 500 test). La PD est modélisée sur le défaut réel observé (Scorecard WoE + Régression Logistique et GBDT calibré isotonique) ; la LGD (modèle Hurdle en 2 étapes) et l'EAD (CCF) sont calibrées sur le comportement réel d'utilisation et de remboursement.",
+    subtitle: "Périmètre Retail (30 000 clients UCI) · PD (WoE & GBDT calibré), LGD (Random Forest & GBDT), EAD/CCF & RWA Vasicek",
+    summary: "Contexte : sous l'approche IRB Avancée de Bâle III, une banque estime ses propres paramètres de risque (PD, LGD, EAD) pour calculer son capital réglementaire (RWA). Périmètre : portefeuille Retail de particuliers (30 000 emprunteurs réels issus du dataset UCI / OpenML Credit Default, taux de défaut 22.12 %, split 22 500 train / 7 500 test). La PD est modélisée sur le défaut réel observé (Scorecard WoE + Régression Logistique et GBDT calibré isotonique) ; la LGD (Random Forest & Gradient Boosting) et l'EAD (CCF) sont calibrées sur le comportement réel d'utilisation et de remboursement.",
     highlights: [
       "Périmètre & Données : 30 000 clients Retail (UCI Credit Default), formule Vasicek Retail (corrélation R ∈ [3%, 16%], confiance 99.9%)",
       "Modèles PD : Scorecard WoE/IV + Logistique (AUC 0.7693) et GBDT calibré isotonique (AUC 0.7833, Gini 0.5667, Brier 0.1341)",
-      "Modèles LGD & EAD : Hurdle 2 étapes (Stage-1 AUC 0.7264, RMSE 0.1864) et régression CCF (MAE 0.0496)",
-      "Moteur RWA & Stress Test : RWA portefeuille test 486.7M (+21.55% sous choc 1.5x PD & +10% LGD) sous dashboard Streamlit"
+      "Modèles LGD & EAD : Random Forest (RMSE 0.1832, R² 0.4222) vs Gradient Boosting (RMSE 0.1834) et régression CCF (MAE 0.0496)",
+      "Moteur RWA & Stress Test : RWA portefeuille test 473.5M (+22.37% sous choc 1.5x PD & +10% LGD) sous dashboard Streamlit"
     ],
     techStack: ["Python", "Scikit-Learn", "LightGBM", "WoE / IV", "Basel III Vasicek", "Streamlit", "Plotly", "PyTest"],
     repoPath: "https://github.com/Martinensai/credit-risk-irb-basel3",
