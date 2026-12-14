@@ -39,6 +39,14 @@ flowchart LR
 - Les probabilités sont calibrées par validation croisée. Le rapport final contient ROC-AUC,
   Average Precision, Brier score et métriques au seuil de démonstration.
 
+## Résultat de référence
+
+Le run CI du 14 décembre 2026 a retenu la forêt aléatoire sur l'Average Precision de validation
+(0,5615). Sur le test stratifié tenu à l'écart (6 000 lignes), il obtient ROC-AUC 0,7751,
+Average Precision 0,5480 et Brier score 0,1361. Au seuil de démonstration de 0,25, la précision
+est 0,5006 et le rappel 0,5976. Ces résultats sont reproductibles avec les graines documentées;
+ils n'évaluent pas une population récente ni un usage de décision de crédit.
+
 ## Installation locale
 
 Prérequis : Python 3.12, Git et (pour l'API) Docker avec Docker Compose v2.

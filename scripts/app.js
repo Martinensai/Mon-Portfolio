@@ -103,6 +103,8 @@ task_health_check >> task_dbt_snapshot >> task_dbt_run >> task_dbt_test`
     highlights: [
       "Jeu UCI documenté, avec téléchargement reproductible et empreinte du modèle",
       "Comparaison de régression logistique et forêt aléatoire, calibration et test tenu à l’écart",
+      "Test holdout : ROC-AUC 0,7751, Average Precision 0,5480 et Brier score 0,1361",
+      "Au seuil expérimental de 0,25 : précision 0,5006 et rappel 0,5976",
       "Attributs sensibles exclus des entrées d’inférence et rapport d’audit par groupes",
       "API FastAPI, image Docker non-root, CI, MLflow et métriques Prometheus"
     ],
