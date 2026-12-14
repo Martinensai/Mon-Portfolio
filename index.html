@@ -363,28 +363,28 @@
               </div>
               <h3>Modélisation Risque de Crédit IRB (PD, LGD, EAD)</h3>
               <p class="project-description">
-                Chaîne complète de modélisation prudentielle Bâle III : régression logistique WoE, LightGBM calibré pour la PD, modèle Hurdle en deux étapes pour la LGD et calcul analytique des fonds propres RWA.
+                Chaîne prudentielle Bâle III entraînée sur 30 000 emprunteurs réels : Scorecard WoE/IV, GBDT calibré pour la PD, modèle Hurdle en 2 étapes pour la LGD, EAD/CCF, calcul Vasicek des RWA et dashboard Streamlit.
               </p>
             </div>
             <div class="project-metrics-grid">
               <div class="metric-box">
-                <span class="metric-label">ROC-AUC / Gini</span>
-                <span class="metric-value">0.887 / 0.774</span>
+                <span class="metric-label">ROC-AUC / Gini (PD)</span>
+                <span class="metric-value">0.783 / 0.567</span>
               </div>
               <div class="metric-box">
-                <span class="metric-label">Brier Score</span>
-                <span class="metric-value">0.041</span>
+                <span class="metric-label">Brier Score / Stress RWA</span>
+                <span class="metric-value">0.134 / +21.6%</span>
               </div>
             </div>
             <div class="project-tags">
               <span class="skill-tag">Scikit-Learn</span>
-              <span class="skill-tag">LightGBM</span>
+              <span class="skill-tag">LightGBM / GBDT</span>
               <span class="skill-tag">WoE/IV</span>
               <span class="skill-tag">Basel III Vasicek</span>
             </div>
             <div class="project-actions">
               <button class="btn btn-secondary btn-sm" data-project-id="ds-01">Détails & Architecture</button>
-              <a href="github-repos/data-science/01-credit-risk-irb-modeling/README.md" class="btn btn-primary btn-sm" target="_blank" rel="noopener">README GitHub ↗</a>
+              <a href="https://github.com/Martinensai/credit-risk-irb-basel3" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Voir le projet GitHub ↗</a>
             </div>
           </article>
 

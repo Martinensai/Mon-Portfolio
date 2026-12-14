@@ -10,20 +10,22 @@ const ProjectDatabase = {
     domain: "data-science",
     badge: "Quant & Modélisation IRB",
     title: "Modélisation Complète du Risque de Crédit IRB (PD, LGD, EAD & RWA)",
-    subtitle: "Régression logistique régularisée, WoE, LightGBM, Hurdle LGD et capital réglementaire Bâle III",
-    summary: "Conception d'une chaîne quantitative d'évaluation du risque de crédit bancaire sous l'approche notations internes (IRB Avancée). Ce projet quantifie la Probabilité de Défaut (PD), la Perte en Cas de Défaut (LGD à deux étapes) et l'Exposition au Moment du Défaut (EAD), avec projection des Actifs Pondérés (RWA) selon la formule de Vasicek.",
+    subtitle: "Scorecard WoE/IV, GBDT calibré, LGD Hurdle 2 étapes, EAD/CCF & Capital Réglementaire Bâle III",
+    summary: "Chaîne quantitative complète d'évaluation du risque de crédit bancaire sous l'approche notations internes (IRB Avancée — Bâle III), entraînée sur 30 000 dossiers réels (UCI / OpenML Credit Default). Quantifie la PD (WoE Logistic & GBDT calibré isotonique), la LGD (modèle Hurdle en 2 étapes), l'EAD (Credit Conversion Factor) et les RWA via la formule analytique de Vasicek avec simulateur de Stress Test sous Streamlit.",
     highlights: [
-      "ROC-AUC de 0.887 et Brier score de 0.041 pour le modèle PD LightGBM calibré",
-      "Modèle Hurdle en 2 étapes pour la LGD (classification zéro-perte puis régression Beta)",
-      "Moteur d'arbitrage de capital réglementaire Bâle II / Bâle III",
-      "Scorecard normalisée avec scaling de 600 points (PDO = 20)"
+      "PD GBDT calibré : ROC-AUC de 0.7833, Gini de 0.5667, KS de 0.4274 et Brier score de 0.1341 sur 7 500 dossiers test",
+      "Modèle Hurdle en 2 étapes pour la LGD (Stage-1 AUC 0.7264 pour P(LGD>0) puis régression de sévérité, RMSE 0.1864)",
+      "Calcul analytique Bâle III (Vasicek) : RWA total, Expected Loss et Stress Test (+21.55% de RWA sous choc 1.5x PD & +10% LGD)",
+      "Utilisation : `python -m src.pipeline` pour entraîner puis `streamlit run app/dashboard.py` pour explorer et simuler"
     ],
-    techStack: ["Python", "Scikit-Learn", "LightGBM", "Statsmodels", "Basel III", "Pandas", "PyTest"],
-    repoPath: "github-repos/data-science/01-credit-risk-irb-modeling/README.md",
-    codeSnippet: `# Extrait de calcul réglementaire RWA (Formule de Vasicek)
-r = 0.03 * (1 - np.exp(-35 * pd)) / (1 - np.exp(-35)) + 0.16 * (1 - (1 - np.exp(-35 * pd)) / (1 - np.exp(-35)))
-k = (norm.cdf((norm.ppf(pd) + np.sqrt(r) * norm.ppf(0.999)) / np.sqrt(1 - r)) - pd) * lgd
-rwa = k * 12.5 * ead`
+    techStack: ["Python", "Scikit-Learn", "LightGBM", "WoE / IV", "Basel III Vasicek", "Streamlit", "Plotly", "PyTest"],
+    repoPath: "https://github.com/Martinensai/credit-risk-irb-basel3",
+    codeSnippet: `# Installation, entraînement (30k dossiers) et lancement du dashboard Bâle III
+git clone https://github.com/Martinensai/credit-risk-irb-basel3.git
+cd credit-risk-irb-basel3
+pip install -r requirements.txt
+python -m src.pipeline
+streamlit run app/dashboard.py`
   },
   "ds-02": {
     domain: "data-science",
