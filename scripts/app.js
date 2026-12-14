@@ -116,98 +116,8 @@ def score_applicant(application: CreditApplication, request: Request):
     probability = float(model.predict_proba(pd.DataFrame([application.model_features()]))[0, 1])
     return ScoreResponse(probability_default_next_month=probability, model_version=metadata["model_version"])`
   },
-  // DATA ANALYST (5 Projets)
+  // DATA ANALYST (1 Projet)
   "da-01": {
-    domain: "data-analyst",
-    badge: "BI Financière & Dataviz",
-    title: "Dashboard Interactif de Suivi du Risque de Crédit & Stress-Testing",
-    subtitle: "Application Streamlit/Plotly de surveillance des NPL, matrices de migration et simulation macro",
-    summary: "Application web d'aide à la décision pour comités de risques et directions financières. Permet de piloter dynamiquement les encours bancaires, de visualiser la migration des notes de crédit d'un trimestre à l'autre et de simuler des chocs macroéconomiques (hausse du chômage, des taux BCE) avec recalcul instantané des provisions IFRS 9.",
-    highlights: [
-      "Visualisations dynamiques multi-angles (heatmaps de transition, distributions de scores)",
-      "Simulateur de sensibilité macroéconomique réactif recalculant les provisions IFRS 9",
-      "Filtres croisés par maturité, segment d'activité et type de contrepartie",
-      "Exportation instantanée des synthèses exécutives et métriques NPL"
-    ],
-    techStack: ["Streamlit", "Plotly", "Python", "Pandas", "IFRS 9 Provisions", "Risk Analytics"],
-    repoPath: "github-repos/data-analyst/01-credit-risk-monitoring-dashboard/README.md",
-    codeSnippet: `# Calcul des provisions IFRS 9 sous scénario de stress
-def compute_stressed_provisions(df, rate_shock, unemp_shock):
-    df_stressed = df.copy()
-    elasticity_factor = 1 + (rate_shock * 0.25 + unemp_shock * 0.35)
-    df_stressed['stressed_pd'] = np.clip(df_stressed['base_pd'] * elasticity_factor, 0, 1)
-    df_stressed['ecl_stage1_2'] = df_stressed['stressed_pd'] * df_stressed['lgd'] * df_stressed['exposure']
-    return df_stressed.groupby('segment')['ecl_stage1_2'].sum()`
-  },
-  "da-02": {
-    domain: "data-analyst",
-    badge: "SQL Avancé & CRM Analytics",
-    title: "Analyse de Cohorte et Segmentation Client RFM Avancée",
-    subtitle: "Requêtes SQL complexes (Window functions, CTEs), clustering RFM et réduction de l'attrition",
-    summary: "Étude quantitative approfondie des dynamiques de fidélisation et de churn client. Combine des requêtes SQL de haut niveau pour construire les matrices de rétention triangulaires par cohorte mensuelle et une segmentation RFM (Récence, Fréquence, Montant) sous Python pour activer des stratégies marketing chirurgicales.",
-    highlights: [
-      "Identification de la chute critique de rétention à M+1 (-42% de réachat sans relance)",
-      "Segmentation RFM en 5 classes distinguant les 'Champions' (61.8% du CA) des 'Dormants'",
-      "Modélisation du churn prédictif apportant un gain de rétention estimé à +18.4%",
-      "Requêtes SQL standardisées compatibles PostgreSQL et BigQuery"
-    ],
-    techStack: ["SQL Avancé (PostgreSQL / BigQuery)", "Pandas", "Seaborn", "RFM Scoring", "Matplotlib"],
-    repoPath: "github-repos/data-analyst/02-cohort-analysis-rfm-segmentation/README.md",
-    codeSnippet: `-- Requête SQL de fenêtrage RFM (Quintiles)
-SELECT 
-    customer_id,
-    recency_days,
-    frequency_orders,
-    monetary_total,
-    NTILE(5) OVER (ORDER BY recency_days DESC) AS r_score,
-    NTILE(5) OVER (ORDER BY frequency_orders ASC) AS f_score,
-    NTILE(5) OVER (ORDER BY monetary_total ASC) AS m_score
-FROM customer_aggregates;`
-  },
-  "da-03": {
-    domain: "data-analyst",
-    badge: "Économétrie Spatiale & Agro",
-    title: "Analyse de l'Impact Climatique sur les Rendements Agricoles (Bénin)",
-    subtitle: "EDA croisant réanalyses météo (ERA5/CHIRPS) et statistiques de terrain avec cartes Folium",
-    summary: "Valorisation de mon expérience à la Direction de l'Agriculture et de ma formation d'Ingénieur Statisticien Économiste (ENEAM). Ce projet croise séries chronologiques climatiques et rendements de cultures vivrières pour identifier les départements vulnérables et estimer l'élasticité marginale du rendement aux canicules.",
-    highlights: [
-      "Cartographie choroplèthe interactive (Folium / GeoJSON) avec filtres de criticité",
-      "Mise en évidence de l'impact des séquences de jours secs (CDD) durant la floraison",
-      "Économétrie sur données de panel avec effets fixes régionaux et temporels",
-      "Recommandations d'étalonnage pour des programmes d'assurance indicielle agricole"
-    ],
-    techStack: ["GeoPandas", "Folium", "Plotly", "Python", "Économétrie de Panel", "Bénin Agriculture Data"],
-    repoPath: "github-repos/data-analyst/03-climate-agriculture-impact-analysis/README.md",
-    codeSnippet: `# Création de carte choroplèthe interactive Folium
-m = folium.Map(location=[9.3077, 2.3158], zoom_start=7, tiles="CartoDB dark_matter")
-folium.Choropleth(
-    geo_data=benin_departments_geojson,
-    data=df_vulnerability,
-    columns=['department_code', 'vulnerability_index'],
-    key_on='feature.properties.code',
-    fill_color='YlOrRd',
-    legend_name='Indice de Vulnérabilité Climatique Agricole'
-).add_to(m)`
-  },
-  "da-04": {
-    domain: "data-analyst",
-    badge: "Web Scraping & Économétrie",
-    title: "Web Scraping et Analyse du Marché Immobilier Résidentiel",
-    subtitle: "Collecte automatisée d'annonces, modélisation de rentabilité locative et enrichissement OpenStreetMap",
-    summary: "Étude statistique du marché immobilier résidentiel combinant collecte par web scraping éthique (BeautifulSoup, Playwright), nettoyage statistique et modélisation de rentabilité brute/nette. Intègre les distances aux transports publics via l'API Overpass pour modéliser le prix hédonique au m².",
-    highlights: [
-      "Extraction et déduplication de plus de 15 000 annonces immobilières",
-      "Calcul des primes d'accessibilité (+8.7% de surcote à < 5 min d'une station de métro)",
-      "Évaluation de la décote moyenne des passoires thermiques (DPE F/G : -14.2%)",
-      "Dashboard interactif de simulation d'amortissement d'emprunt et de cash-flow locatif"
-    ],
-    techStack: ["Python", "BeautifulSoup / Playwright", "Plotly", "OpenStreetMap API", "Pandas", "Régression Hédonique"],
-    repoPath: "github-repos/data-analyst/04-real-estate-scraping-market-analysis/README.md",
-    codeSnippet: `# Calcul du rendement locatif brut et prime de transport
-df['rentabilite_brute'] = (df['loyer_mensuel_estime'] * 12) / df['prix_acquisition'] * 100
-hedonic_model = smf.ols('prix_m2 ~ surface + C(dpe) + distance_metro_minutes + C(arrondissement)', data=df).fit()`
-  },
-  "da-05": {
     domain: "data-analyst",
     badge: "Power BI Desktop & DAX",
     title: "Tableau de Bord Exécutif Power BI : Ventes & Commandes Annulées",
@@ -221,7 +131,7 @@ hedonic_model = smf.ols('prix_m2 ~ surface + C(dpe) + distance_metro_minutes + C
       "Fichier source .PBIX directement téléchargeable pour audit technique sous Power BI Desktop"
     ],
     techStack: ["Microsoft Power BI Desktop", "DAX Avancé", "Modélisation Star Schema", "Business Intelligence", "Retail Analytics", "Infobulle Dynamique"],
-    repoPath: "github-repos/data-analyst/05-powerbi-sales-performance/README.md",
+    repoPath: "github-repos/data-analyst/01-powerbi-sales-performance/README.md",
     pbixPath: "projet_sales.pbix",
     images: [
       {

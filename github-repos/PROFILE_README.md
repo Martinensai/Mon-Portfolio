@@ -24,8 +24,8 @@ Pour faciliter votre évaluation de mes compétences techniques, mes réalisatio
 
 | 🧠 **Data Scientist** | ⚙️ **Data Engineer** | 📊 **Data Analyst** |
 | :--- | :--- | :--- |
-| **Orientation** : Modélisation, Finance Quant, IA & LLM | **Orientation** : Cloud, Streaming, Architecture & MLOps | **Orientation** : Dataviz, SQL Avancé & Business Insights |
-| • Modélisation Risque de Crédit IRB (PD, LGD, EAD)<br/>• RAG multimodal avec OCR & LLMs<br/>• Package d'Audit & Validation de Modèles ML<br/>• Modélisation GLM du Risque Climatique | • Lakehouse e-commerce (Airflow, dbt, Databricks)<br/>• Industrialisation MLOps (UCI, MLflow, FastAPI, Docker, Prometheus) | • Dashboard interactif de suivi du risque de crédit<br/>• Analyse de cohorte & segmentation RFM (SQL)<br/>• Analyse spatiale impact climatique & agriculture<br/>• Web Scraping & analyse du marché immobilier |
+| **Orientation** : Modélisation, Finance Quant, IA & LLM | **Orientation** : Orchestration, Lakehouse & MLOps | **Orientation** : Power BI, DAX & pilotage commercial |
+| • Modélisation Risque de Crédit IRB (PD, LGD, EAD)<br/>• RAG avec OCR & LLMs<br/>• Détection de fraude par Deep Learning | • Lakehouse e-commerce (Airflow, dbt, Databricks)<br/>• Industrialisation MLOps (UCI, MLflow, FastAPI, Docker, Prometheus) | • Tableau de bord exécutif Power BI : ventes & commandes annulées |
 | [👉 Explorer le Portfolio DS](#-1-portfolio-data-science) | [👉 Explorer le Portfolio DE](#-2-portfolio-data-engineering) | [👉 Explorer le Portfolio DA](#-3-portfolio-data-analytics) |
 
 ---
@@ -35,8 +35,7 @@ Pour faciliter votre évaluation de mes compétences techniques, mes réalisatio
 
 1. **[credit-risk-irb-modeling](./data-science/01-credit-risk-irb-modeling/)** : Modélisation complète du risque de crédit selon l'approche IRB (Bâle II/III). Développement de modèles de régression logistique et d'arbres boostés pour la Probabilité de Défaut (PD), Perte en Cas de Défaut (LGD Hurdle) et Exposition au Moment du Défaut (EAD).
 2. **[legal-financial-rag-llm](./data-science/02-legal-financial-rag-llm/)** : Architecture RAG intégrant OCR (Tesseract), Vector DB (Chroma/FAISS) et LLM pour l'interrogation sémantique et contextuelle de textes juridiques et financiers non structurés.
-3. **[ml-model-validation-framework](./data-science/03-ml-model-validation-framework/)** : Package Python professionnel développé pour l'audit automatique et la validation de modèles ML en environnement bancaire (Population Stability Index PSI/CSI, calibration, dérive, explainability SHAP).
-4. **[climate-risk-financial-loss-glm](./data-science/04-climate-risk-financial-loss-glm/)** : Quantification des pertes financières et modélisation de la probabilité de sinistre suite à des aléas climatiques (inondations) via des modèles linéaires généralisés (GLM Tweedie/Gamma).
+3. **[Détection de Fraude Bancaire par Deep Learning](https://github.com/Martinensai/fraud-detection-deep-learning)** : Détection d'anomalies sur transactions par Autoencoder et réseau neuronal PyTorch.
 
 ---
 
@@ -47,12 +46,9 @@ Pour faciliter votre évaluation de mes compétences techniques, mes réalisatio
 2. **[mlops-credit-scoring-api](https://github.com/Martinensai/mlops-credit-scoring-api)** : Entraînement et calibration sur les données UCI, API FastAPI, suivi MLflow, monitoring Prometheus et CI/CD.
 
 ## 📊 3. Portfolio Data Analytics
-> **Stack** : `SQL Avancé (PostgreSQL / BigQuery)`, `Pandas`, `Plotly`, `Streamlit`, `PowerBI`, `Folium`, `Seaborn`
+> **Stack** : `Microsoft Power BI`, `DAX`, `Modélisation en étoile`, `Business Intelligence`
 
-1. **[credit-risk-monitoring-dashboard](./data-analyst/01-credit-risk-monitoring-dashboard/)** : Dashboard analytique interactif de pilotage du risque de crédit permettant d'explorer les distributions de scores, les taux de défaut par segment et de simuler des stress tests macroéconomiques.
-2. **[cohort-analysis-rfm-segmentation](./data-analyst/02-cohort-analysis-rfm-segmentation/)** : Analyse de cohorte mensuelle et segmentation client RFM avancée utilisant des requêtes SQL complexes (Window functions, CTEs) pour cibler la rétention et prévenir l'attrition (churn).
-3. **[climate-agriculture-impact-analysis](./data-analyst/03-climate-agriculture-impact-analysis/)** : Analyse exploratoire approfondie et visualisations cartographiques interactives croisant données météorologiques historiques et rendements agricoles pour identifier les vulnérabilités régionales.
-4. **[real-estate-scraping-market-analysis](./data-analyst/04-real-estate-scraping-market-analysis/)** : Pipeline de web scraping et étude économétrique de rentabilité locative sur le marché immobilier résidentiel, corrélant prix au m², attractivité géographique et dessertes de transport.
+1. **[Tableau de Bord Exécutif Power BI : Pilotage des Ventes & Attrition](./data-analyst/01-powerbi-sales-performance/)** : pilotage des ventes et diagnostic des commandes annulées à l'aide d'un schéma en étoile et de mesures DAX.
 
 ---
 
